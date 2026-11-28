@@ -1,4 +1,4 @@
-import { act, fireEvent } from '@testing-library/react';
+import { act, fireEvent, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { PREVIEW_IMAGES } from '@/features/templates/previews/preview-images';
 import IndexPage from '@/features/landing/landing-page';
@@ -34,7 +34,7 @@ describe('IndexPage', () => {
             heading('Three simple steps.'),
             screen.getByText('Templates'),
             heading('Ready to build your CV?'),
-            screen.getByText('Charter · Your data never leaves your browser.'),
+            screen.getByText('Your data never leaves your browser.'),
         ];
 
         sections.slice(1).forEach((section, i) => {
@@ -138,8 +138,10 @@ describe('IndexPage', () => {
     it('should show the site name and privacy line when the footer renders', async () => {
         await renderLanding();
 
+        const footer = screen.getByRole('contentinfo');
+        expect(within(footer).getByRole('img', { name: 'Charter' })).toBeInTheDocument();
         expect(
-            screen.getByText('Charter · Your data never leaves your browser.'),
+            within(footer).getByText('Your data never leaves your browser.'),
         ).toBeInTheDocument();
     });
 });

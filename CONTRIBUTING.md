@@ -26,22 +26,23 @@ The app will be available at `http://localhost:5173/`.
 
 ## Scripts
 
-| Command                   | Description                                                             |
-| ------------------------- | ----------------------------------------------------------------------- |
-| `pnpm run dev`            | Start dev server                                                        |
-| `pnpm run build`          | Production build                                                        |
-| `pnpm run preview`        | Preview production build                                                |
-| `pnpm lint`               | ESLint checks                                                           |
-| `pnpm format`             | Format all files with Prettier                                          |
-| `pnpm format:check`       | Check formatting (CI uses this)                                         |
-| `pnpm test`               | Run all tests once                                                      |
-| `pnpm test:watch`         | Run tests in watch mode                                                 |
-| `pnpm test:coverage`      | Run tests with coverage report                                          |
-| `pnpm pre-commit`         | Format + previews check + lint + test + tsc + build + JS size check     |
-| `pnpm templates:previews` | Regenerate the gallery images after a template change (`--check` in CI) |
-| `pnpm perf:size`          | Check per page JS size against `perf/budgets.json` (after a build)      |
-| `pnpm perf:lighthouse`    | Build, then run Lighthouse CI locally (set `CHROME_PATH` first)         |
-| `pnpm a11y`               | Build, then run the axe scan of every page and overlay                  |
+| Command                   | Description                                                               |
+| ------------------------- | ------------------------------------------------------------------------- |
+| `pnpm run dev`            | Start dev server                                                          |
+| `pnpm run build`          | Production build                                                          |
+| `pnpm run preview`        | Preview production build                                                  |
+| `pnpm lint`               | ESLint checks                                                             |
+| `pnpm format`             | Format all files with Prettier                                            |
+| `pnpm format:check`       | Check formatting (CI uses this)                                           |
+| `pnpm test`               | Run all tests once                                                        |
+| `pnpm test:watch`         | Run tests in watch mode                                                   |
+| `pnpm test:coverage`      | Run tests with coverage report                                            |
+| `pnpm pre-commit`         | Format + previews check + lint + test + tsc + build + JS size check       |
+| `pnpm templates:previews` | Regenerate the gallery images after a template change (`--check` in CI)   |
+| `pnpm brand:icons`        | Regenerate the logo, favicons, PWA icons and OG image after a logo change |
+| `pnpm perf:size`          | Check per page JS size against `perf/budgets.json` (after a build)        |
+| `pnpm perf:lighthouse`    | Build, then run Lighthouse CI locally (set `CHROME_PATH` first)           |
+| `pnpm a11y`               | Build, then run the axe scan of every page and overlay                    |
 
 **Always run `pnpm pre-commit` before pushing.** CI will reject PRs that fail any of these checks.
 

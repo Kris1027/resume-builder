@@ -50,7 +50,7 @@ export default defineConfig(({ command }) => ({
                 name: 'Charter - Create Professional Resumes',
                 short_name: 'Charter',
                 description: 'Create professional resumes with multiple templates and PDF export',
-                theme_color: '#a7f3d0',
+                theme_color: '#4f39f6',
                 background_color: '#ffffff',
                 display: 'standalone',
                 scope: '/',
@@ -67,7 +67,7 @@ export default defineConfig(({ command }) => ({
                         type: 'image/png',
                     },
                     {
-                        src: '/pwa-512x512.png',
+                        src: '/pwa-maskable-512x512.png',
                         sizes: '512x512',
                         type: 'image/png',
                         purpose: 'maskable',
