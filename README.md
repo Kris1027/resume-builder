@@ -1,6 +1,8 @@
 <h1 align="center">
-  <img src="public/favicon.svg" alt="" width="64"><br>
-  Charter
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/brand/logo-dark.svg">
+    <img src="public/brand/logo.svg" alt="Charter" width="220">
+  </picture>
 </h1>
 
 <p align="center">
@@ -109,6 +111,7 @@ Open [localhost:5173](http://localhost:5173). `/` is the landing page, `/templat
 | `pnpm lint`               | Run ESLint, including the import boundaries and the React Compiler rules.                         |
 | `pnpm format`             | Format everything with Prettier; `pnpm format:check` only checks.                                 |
 | `pnpm templates:previews` | Regenerate the gallery images after a template change; `--check`, `--baseline`, `--diff`.         |
+| `pnpm brand:icons`        | Regenerate the logo files, favicons, PWA icons and OG image from `src/lib/brand.ts`.              |
 | `pnpm perf:size`          | Check each page's JavaScript against [perf/budgets.json](perf/budgets.json); needs a fresh build. |
 | `pnpm perf:lighthouse`    | Build, then run Lighthouse CI locally.                                                            |
 | `pnpm a11y`               | Build, then run axe on every page and overlay in both languages, both themes, phone and desktop.  |
