@@ -26,20 +26,23 @@ The app will be available at `http://localhost:5173/`.
 
 ## Scripts
 
-| Command                | Description                                                        |
-| ---------------------- | ------------------------------------------------------------------ |
-| `pnpm run dev`         | Start dev server                                                   |
-| `pnpm run build`       | Production build                                                   |
-| `pnpm run preview`     | Preview production build                                           |
-| `pnpm lint`            | ESLint checks                                                      |
-| `pnpm format`          | Format all files with Prettier                                     |
-| `pnpm format:check`    | Check formatting (CI uses this)                                    |
-| `pnpm test`            | Run all tests once                                                 |
-| `pnpm test:watch`      | Run tests in watch mode                                            |
-| `pnpm test:coverage`   | Run tests with coverage report                                     |
-| `pnpm pre-commit`      | Format + lint + test + tsc + build + JS size check                 |
-| `pnpm perf:size`       | Check per page JS size against `perf/budgets.json` (after a build) |
-| `pnpm perf:lighthouse` | Build, then run Lighthouse CI locally (set `CHROME_PATH` first)    |
+| Command                   | Description                                                               |
+| ------------------------- | ------------------------------------------------------------------------- |
+| `pnpm run dev`            | Start dev server                                                          |
+| `pnpm run build`          | Production build                                                          |
+| `pnpm run preview`        | Preview production build                                                  |
+| `pnpm lint`               | ESLint checks                                                             |
+| `pnpm format`             | Format all files with Prettier                                            |
+| `pnpm format:check`       | Check formatting (CI uses this)                                           |
+| `pnpm test`               | Run all tests once                                                        |
+| `pnpm test:watch`         | Run tests in watch mode                                                   |
+| `pnpm test:coverage`      | Run tests with coverage report                                            |
+| `pnpm pre-commit`         | Format + previews check + lint + test + tsc + build + JS size check       |
+| `pnpm templates:previews` | Regenerate the gallery images after a template change (`--check` in CI)   |
+| `pnpm brand:icons`        | Regenerate the logo, favicons, PWA icons and OG image after a logo change |
+| `pnpm perf:size`          | Check per page JS size against `perf/budgets.json` (after a build)        |
+| `pnpm perf:lighthouse`    | Build, then run Lighthouse CI locally (set `CHROME_PATH` first)           |
+| `pnpm a11y`               | Build, then run the axe scan of every page and overlay                    |
 
 **Always run `pnpm pre-commit` before pushing.** CI will reject PRs that fail any of these checks.
 
@@ -87,11 +90,13 @@ The app will be available at `http://localhost:5173/`.
 GitHub Actions runs on push to `main` and on pull requests targeting `main`:
 
 1. Format check (`pnpm format:check`)
-2. Lint (`pnpm lint`)
-3. Test (`pnpm test`, with the React Compiler on, like the build)
-4. Build (`pnpm run build`, typecheck plus compiled output)
-5. JS size budgets (`pnpm perf:size`)
-6. Lighthouse, in its own job after the build: five pages on mobile settings, reports kept as a workflow artifact for 14 days
+2. Template previews are current (`pnpm templates:previews --check`)
+3. Lint (`pnpm lint`)
+4. Test (`pnpm test`, with the React Compiler on, like the build)
+5. Build (`pnpm run build`, typecheck plus compiled output)
+6. JS size budgets (`pnpm perf:size`)
+7. Lighthouse, in its own job after the build: five pages on mobile settings, reports kept as a workflow artifact for 14 days
+8. Accessibility, in its own job after the build: the axe scan of every page and overlay (`pnpm a11y:scan`)
 
 ## Performance budgets
 
@@ -108,7 +113,7 @@ pnpm perf:lighthouse
 
 ## Pull Requests
 
-1. Create a feature branch from `main` (e.g., `feature/add-new-template`)
+1. Create a feature branch from `main` with a `feat/`, `fix/`, `chore/` or `docs/` prefix (e.g., `feat/add-new-template`)
 2. Make your changes, keeping commits focused and descriptive
 3. Run `pnpm pre-commit` and ensure it passes
 4. Open a PR against `main` with a clear description of the changes

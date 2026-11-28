@@ -2,6 +2,7 @@
 
 **Date**: 2026-11-08
 **Status**: Accepted
+**Updated**: 2026-11-28, the hero label and the footer site name are now the Charter logo (`<Logo />`, PR #108)
 
 ## Summary
 
@@ -17,15 +18,15 @@ This spec rebuilds the home page from your Claude Design file ([design-source.ht
 
 **Acceptance criteria**:
 
-- **AC-1**: `/` renders, in this order: hero, statement, features, how it works, stats, closing call to action, footer. Language and theme toggles stay at the top right, restyled only where needed. The page has one `h1` (the hero headline; the site name above it is a plain paragraph), section headings are `h2` and card and step titles are `h3`.
-- **AC-2**: The hero shows the site name, headline on two lines (second line muted), subtitle, one primary button to `/templates`, a text link with a chevron that jumps to `#how`, and the three trust items (no sign up, free, export to PDF). The hero has no entrance animation.
+- **AC-1**: `/` renders, in this order: hero, statement, features, how it works, stats, closing call to action, footer. Language and theme toggles stay at the top right, restyled only where needed. The page has one `h1` (the hero headline; the site name above it is the `<Logo />` lockup from `src/components/logo.tsx`, an image named `SEO_DEFAULTS.siteName`, not a heading), section headings are `h2` and card and step titles are `h3`.
+- **AC-2**: The hero shows the logo lockup (mark plus the "Charter" wordmark in `text-landing-fg`), headline on two lines (second line muted), subtitle, one primary button to `/templates`, a text link with a chevron that jumps to `#how`, and the three trust items (no sign up, free, export to PDF). The hero has no entrance animation.
 - **AC-3**: The hero's three fanned cards are real previews for the current language: `default` in the center, `developer` left (rotated -8deg), `veterinary` right (rotated 8deg). Changing language swaps them. The center image loads eagerly with `fetchPriority='high'`; side images use `loading='lazy'` and `fetchPriority='low'`, and are hidden below `lg` by CSS alone (`hidden lg:block`), so phones never request them. Each `img` has `alt=''` and `PREVIEW_WIDTH` and `PREVIEW_HEIGHT`, so nothing shifts while loading. Each card has a white background, so a failed or offline image shows a blank white sheet with no broken icon.
 - **AC-4**: At the `lg` breakpoint and up, with motion allowed, the hero is 200vh tall with a sticky 100vh stage (`min-height` 640px). Over the section's scroll, the stage moves up 260px and scales to 1.25, side cards rise 35vh and the center card 12vh.
 - **AC-5**: Hero text changes only in opacity, from 1 to 0 over the first 45.45% of hero scroll, and never translates or scales. While scroll effects are on, when focus enters the hero text and `window.scrollY` is past the hero's top, the page calls `window.scrollTo({ top: heroTop, behavior: 'instant' })`, where `heroTop` is the section's `getBoundingClientRect().top + window.scrollY`, so the focused link is visible. All other text on the page has no scroll linked motion; it enters once through `fadeInUp` or `fadeInScale` with `viewport: { once: true }` and does not replay.
 - **AC-6**: Features: a statement block, then a heading on two lines, then six cards in this order: templates, dark mode, PDF, bilingual, autosave, privacy, in an auto fitting grid (minimum column 320px, or full width below that). Each card has its colored `h3` label, description and decorative visual from the design. Visuals are `aria-hidden`. Only the non text visuals of the templates and dark mode cards use parallax, through `useParallax`.
 - **AC-7**: At `lg` and up with motion allowed, how it works is 300vh with a sticky stage (`min-height` 560px), and `id='how'` sits on the outer section at every width, so the hero link lands on step 1. Scroll progress below 0.34 activates step 1, below 0.67 step 2, otherwise step 3. The active step has full color and `aria-current='step'`; inactive steps use `--landing-fg-2` (never reduced opacity). A progress bar follows scroll. The drawn white card fills per _Steps card behavior_, rotates and moves per _Scroll effects_, and is `aria-hidden`. The download pill is text, so it sits outside the moving card and does not move with scroll.
 - **AC-8**: Stats show, in order: the template count from `TEMPLATE_IDS.length` with its label, `100%` with its label, `PL/EN` with its label. Numbers do not move with scroll. The `5 min` stat and its strings are gone.
-- **AC-9**: The closing section has its heading, subtitle and one button to `/templates`. The footer shows `SEO_DEFAULTS.siteName` and the privacy line.
+- **AC-9**: The closing section has its heading, subtitle and one button to `/templates`. The footer shows the logo lockup (an image named `SEO_DEFAULTS.siteName`) and the privacy line.
 - **AC-10**: Every color on the page comes from the tokens in _Landing tokens_, defined in `:root` and `.dark` and exposed through `@theme inline`. `src/features/landing/**` is in `TOKEN_ONLY_FILES`. Every pair in _Contrast pairs_ is added to `src/lib/design-tokens.test.ts` and passes. `DESIGN.md` documents the tokens and says that they are for the landing page only.
 - **AC-11**: The page uses self hosted Space Grotesk, including Polish characters, with `font-display: swap`. No request leaves the site's origin, and `vercel.json` and `vite.config.ts` CSP values do not change. Other pages do not use the font.
 - **AC-12**: Below `lg`, no section is pinned or moved by scroll: the hero shows text then the center image only (side images are not downloaded), all three steps show as active, and the drawn card shows its final state with the pill visible. At 320px wide there is no horizontal page scroll.
@@ -66,7 +67,7 @@ Reasoning and options: see [rationale.md](rationale.md).
 | Button hover `#0077ed`                      | `#0068d1`                                        | White text on `#0077ed` is only 4.32:1  |
 | Small grey text `#86868b`                   | `--landing-fg-2`                                 | `#86868b` is only about 3.5:1 on light  |
 | Step numbers `#0071e3`                      | `--landing-link`                                 | `#0071e3` is 4.47:1 on black            |
-| Hero label orange in both themes            | `--landing-eyebrow`, lighter in dark             | Stays readable on black                 |
+| Hero label orange in both themes            | The logo lockup (was `--landing-eyebrow`)        | One brand mark across the app           |
 | `5 min, Average time`                       | Template count                                   | Unmeasured claim                        |
 | `Folio CV Builder`, `CV Builder`            | `SEO_DEFAULTS.siteName`                          | One product name                        |
 | Google Fonts link                           | Self hosted                                      | CSP, privacy message                    |
@@ -100,7 +101,7 @@ Add to `:root` (Light) and `.dark` (Dark), named exactly as below, as raw OKLCH.
 | `--landing-fg-2`                                                                                                  | `oklch(0.54 0.008 286.1)`                                                                                                                                       | `oklch(0.711 0.007 286.2)` | `#6e6e73` / `#a1a1a6`, secondary, small text                                                                                                         |
 | `--landing-muted`                                                                                                 | `oklch(0.622 0.007 286.2)`                                                                                                                                      | same                       | `#86868b`, large headline text only                                                                                                                  |
 | `--landing-link`                                                                                                  | `oklch(0.522 0.177 255.8)`                                                                                                                                      | `oklch(0.669 0.181 251.8)` | `#0066cc` / `#2997ff`, link, step number                                                                                                             |
-| `--landing-eyebrow`                                                                                               | `oklch(0.557 0.166 42.5)`                                                                                                                                       | `oklch(0.705 0.191 37.5)`  | `#bf4800` / `#ff6b3d`, hero label                                                                                                                    |
+| `--landing-eyebrow`                                                                                               | `oklch(0.557 0.166 42.5)`                                                                                                                                       | `oklch(0.705 0.191 37.5)`  | `#bf4800` / `#ff6b3d`, unused since the logo                                                                                                         |
 | `--landing-line`                                                                                                  | `oklch(0 0 0 / 0.08)`                                                                                                                                           | `oklch(1 0 0 / 0.12)`      | borders                                                                                                                                              |
 | `--landing-track`                                                                                                 | `oklch(0.932 0.007 286.3)`                                                                                                                                      | `oklch(0.294 0.004 286.2)` | `#e8e8ed` / `#2c2c2e`, progress track                                                                                                                |
 | `--landing-accent`                                                                                                | `oklch(0.563 0.193 256.2)`                                                                                                                                      | same                       | `#0071e3`, button, progress                                                                                                                          |
@@ -209,16 +210,16 @@ The six `home.features.<card>.desc` values each gain a final period in both lang
 
 **Value sourcing**:
 
-| Action                | Value displayed             | Source                                             |
-| --------------------- | --------------------------- | -------------------------------------------------- |
-| Hero, footer          | Site name                   | `SEO_DEFAULTS.siteName` (not translated)           |
-| Hero images           | Image per template          | `PREVIEW_IMAGES[id][normalizeLang(i18n.language)]` |
-| Hero images           | Dimensions                  | `PREVIEW_WIDTH`, `PREVIEW_HEIGHT`                  |
-| Stats                 | Template count              | `String(TEMPLATE_IDS.length)`                      |
-| Pinned sections       | Scroll progress             | `useScroll` on the section ref                     |
-| Scroll effects on/off | Width and motion preference | `useMediaQuery`, `useReducedMotion`                |
-| Theme                 | Light or dark values        | The existing `.dark` class                         |
-| All other text        | Strings                     | `t()` keys above and existing `home.*` keys        |
+| Action                | Value displayed             | Source                                                                                                                                    |
+| --------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Hero, footer          | Site name                   | `SEO_DEFAULTS.siteName` (not translated), as the logo's accessible name; the wordmark itself is `WORDMARK` in `src/lib/brand-wordmark.ts` |
+| Hero images           | Image per template          | `PREVIEW_IMAGES[id][normalizeLang(i18n.language)]`                                                                                        |
+| Hero images           | Dimensions                  | `PREVIEW_WIDTH`, `PREVIEW_HEIGHT`                                                                                                         |
+| Stats                 | Template count              | `String(TEMPLATE_IDS.length)`                                                                                                             |
+| Pinned sections       | Scroll progress             | `useScroll` on the section ref                                                                                                            |
+| Scroll effects on/off | Width and motion preference | `useMediaQuery`, `useReducedMotion`                                                                                                       |
+| Theme                 | Light or dark values        | The existing `.dark` class                                                                                                                |
+| All other text        | Strings                     | `t()` keys above and existing `home.*` keys                                                                                               |
 
 **Key invariants**: no text has a scroll linked transform; below `lg` or with reduced motion no section is pinned; a template sheet is white in both themes; hero images come only from `PREVIEW_IMAGES`.
 
@@ -274,3 +275,4 @@ Tracer Bullet: the hero goes end to end first, through tokens, font, images, cop
 
 - [ ] At the template gallery refresh, decide whether the landing tokens become the app's global design system or stay on this page.
 - [ ] Review the Polish strings in _Copy_ before merging.
+- [ ] Decide whether to remove `--landing-eyebrow` (no component uses it since the logo replaced the hero label) from `src/index.css`, its contrast pair in `src/lib/design-tokens.test.ts` and its row in `DESIGN.md`, or keep it for a future label.

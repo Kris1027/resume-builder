@@ -61,6 +61,33 @@ const withRetry = async (
     }
 };
 
+// Chrome fetches /favicon.ico for /robots.txt, the plain text page the storage seed runs on. That
+// fetch can land in the next load and never report done, which stalled a CI scan past the idle
+// wait twice, so the idle wait leaves it out. The app's own icons are other paths and still count
+const isSeedFavicon = (request: HTTPRequest) => new URL(request.url()).pathname === '/favicon.ico';
+
+// Like page.waitForNetworkIdle (500 ms with nothing open), over the requests the caller tracks
+const waitForQuiet = (open: Set<HTTPRequest>) =>
+    new Promise<void>((resolve, reject) => {
+        const start = Date.now();
+        let quietSince = start;
+        const timer = setInterval(() => {
+            const now = Date.now();
+            const busy = [...open].filter((request) => !isSeedFavicon(request));
+            if (busy.length > 0) quietSince = now;
+            else if (now - quietSince >= 500) {
+                clearInterval(timer);
+                resolve();
+                return;
+            }
+            if (now - start >= WAIT_TIMEOUT) {
+                clearInterval(timer);
+                const urls = busy.map((request) => request.url()).join(', ') || 'none';
+                reject(new Error(`Timed out after waiting ${WAIT_TIMEOUT}ms; still open: ${urls}`));
+            }
+        }, 50);
+    });
+
 // Animations that end (never spinners) finish first, so nothing is scanned mid fade
 const settleAnimations = (page: Page) =>
     page.evaluate(() =>
@@ -82,19 +109,15 @@ const waitForReady = async (page: Page, scan: Scan) => {
 
     // A network idle timeout names the requests still open, so a stalled load says what it
     // waited on
-    const open = new Set<string>();
-    const track = (request: HTTPRequest) => open.add(request.url());
-    const untrack = (request: HTTPRequest) => open.delete(request.url());
+    const open = new Set<HTTPRequest>();
+    const track = (request: HTTPRequest) => open.add(request);
+    const untrack = (request: HTTPRequest) => open.delete(request);
     page.on('request', track).on('requestfinished', untrack).on('requestfailed', untrack);
     try {
         await withRetry('page load', () =>
             page.goto(ORIGIN + path, { waitUntil: 'load', timeout: WAIT_TIMEOUT }),
         );
-        await withRetry('network idle', () =>
-            page.waitForNetworkIdle({ idleTime: 500, timeout: WAIT_TIMEOUT }).catch((error) => {
-                throw new Error(`${error.message}; still open: ${[...open].join(', ') || 'none'}`);
-            }),
-        );
+        await withRetry('network idle', () => waitForQuiet(open));
     } finally {
         page.off('request', track).off('requestfinished', untrack).off('requestfailed', untrack);
     }

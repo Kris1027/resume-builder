@@ -4,13 +4,13 @@ import { Link } from '@tanstack/react-router';
 import { ChevronRight } from 'lucide-react';
 import { m, useScroll, useTransform } from 'motion/react';
 import { useTranslation } from 'react-i18next';
+import { Logo } from '@/components/logo';
 import { LandingCtaLink } from '@/features/landing/landing-cta-link';
 import { useScrollEffects } from '@/features/landing/use-scroll-effects';
 import type { ScrollDrivenProps } from '@/features/landing/use-scroll-effects';
 import { PREVIEW_IMAGES } from '@/features/templates/previews/preview-images';
 import { PREVIEW_HEIGHT, PREVIEW_WIDTH } from '@/features/templates/previews/preview-sizes';
 import { normalizeLang } from '@/lib/app-lang';
-import { SEO_DEFAULTS } from '@/lib/seo';
 import type { TemplateId } from '@/lib/template-ids';
 
 const SHEET_RATIO = `${PREVIEW_WIDTH} / ${PREVIEW_HEIGHT}`;
@@ -154,9 +154,7 @@ export const HeroSection = () => {
                     hasScrollEffects={hasScrollEffects}
                     onFocus={handleTextFocus}
                 >
-                    <p className='text-landing-eyebrow mb-2.5 text-[21px] font-semibold tracking-[-0.01em]'>
-                        {SEO_DEFAULTS.siteName}
-                    </p>
+                    <Logo className='text-landing-fg mx-auto mb-4 h-9' />
                     <h1 className='text-[clamp(48px,8vw,96px)] leading-[1.02] font-bold tracking-[-0.045em] text-balance'>
                         {t('home.hero.title')}{' '}
                         <span className='text-landing-muted block'>

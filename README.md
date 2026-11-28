@@ -1,190 +1,157 @@
-<div align="center">
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/brand/logo-dark.svg">
+    <img src="public/brand/logo.svg" alt="Charter" width="220">
+  </picture>
+</h1>
 
-# Charter
+<p align="center">
+  <strong>Build a resume in English or Polish, pick a template and download it as a PDF. Free, no sign up.</strong>
+</p>
 
-A modern, intuitive resume builder with multiple templates, dark mode, i18n, and PDF export.
+<p align="center">
+  <a href="https://github.com/kris1027/Charter/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/kris1027/Charter/ci.yml?branch=main&style=flat-square&label=CI&labelColor=000000" alt="CI"></a>
+  <img src="https://img.shields.io/badge/React-19-333333?style=flat-square&logo=react&logoColor=white&labelColor=000000" alt="React 19">
+  <img src="https://img.shields.io/badge/Vite-8-333333?style=flat-square&logo=vite&logoColor=white&labelColor=000000" alt="Vite 8">
+  <img src="https://img.shields.io/badge/TypeScript-strict-333333?style=flat-square&logo=typescript&logoColor=white&labelColor=000000" alt="TypeScript strict">
+  <img src="https://img.shields.io/badge/Tailwind-4-333333?style=flat-square&logo=tailwindcss&logoColor=white&labelColor=000000" alt="Tailwind 4">
+  <img src="https://img.shields.io/badge/PWA-offline-333333?style=flat-square&logo=pwa&logoColor=white&labelColor=000000" alt="PWA: works offline">
+</p>
 
-[Try the live app](https://cv-builder-five-eosin.vercel.app/) · [Development project](https://github.com/users/kris1027/projects/3)
+<p align="center">
+  <img src="src/features/templates/previews/developer-en.webp" alt="Developer template: a purple header and monospace type, filled with a sample full stack developer resume" width="250">
+  <img src="src/features/templates/previews/default-en.webp" alt="Default template: a grey header and Montserrat type, filled with a sample marketing manager resume" width="250">
+  <img src="src/features/templates/previews/veterinary-en.webp" alt="Veterinary template: a mint header and serif headings, filled with a sample veterinarian resume" width="250">
+</p>
 
-[![React][React-badge]][React-url]
-[![TypeScript][TypeScript-badge]][TypeScript-url]
-[![Vite][Vite-badge]][Vite-url]
-[![TailwindCSS][Tailwind-badge]][Tailwind-url]
+Charter is a resume builder that runs entirely in your browser. Fill in a form, watch the resume update next to it, choose one of three templates and download a text based PDF that applicant tracking systems can read. Import that PDF later to pick up where you left off. There is no account and no server: your resume stays in your browser's storage and never leaves your device.
 
-</div>
+> [!NOTE]
+> The hosted app is offline: its Vercel deployment is currently disabled. [Local setup](#local-setup) runs the same app on your machine in a couple of minutes.
 
-## Table of Contents
+## What it does
 
-- [Features](#features)
-- [Template Previews](#template-previews)
-- [Built With](#built-with)
-- [Getting Started](#getting-started)
-- [How It Works](#how-it-works)
-- [Templates](#templates)
-- [Project Structure](#project-structure)
-- [License](#license)
-- [Support](#support)
+| Build                                                                                              | Preview                                                                  | Export & import                                                                         |
+| -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| Personal details, experience, education, skills, languages, interests and an optional GDPR clause. | A live preview beside the form on wide screens, drawn from the real PDF. | Download a text based PDF with selectable text and embedded fonts.                      |
+| Reorder list entries by dragging or with the up and down buttons.                                  | A full preview page with every page of the PDF.                          | Import a PDF Charter exported to continue editing it.                                   |
+| Fields are checked as you go, with messages in your language.                                      | Full size, or fit the whole resume on one page.                          | The GDPR clause prints at the bottom of every template, with or without a company name. |
 
-## Features
+- **Templates:** Developer (Fira Code, purple), Default (Montserrat, grey) and Veterinary (Lato and Merriweather, mint), each with a gallery page and a sample resume in both languages.
+- **Languages:** the whole app, the templates and the sample data in English and Polish, switched with one click. Language levels follow the European framework, A1 to C2 plus native.
+- **Theme:** light, dark or system for the app. Templates always print on white.
+- **Saving:** your resume saves itself in the browser as you type; a manual save keeps a backup that survives a reset.
+- **Offline:** install it as an app and keep working without a connection.
+- **Accessibility:** keyboard navigation, screen reader labels and reduced motion support, checked with axe and Lighthouse in CI.
+- **No sign up:** open it and start; nothing to create, nothing to pay.
 
-- **3 Professional Templates** — Developer, Default, and Veterinary with unique fonts, colors, and layouts
-- **Bilingual (PL/EN)** — Full Polish and English language support with one-click toggle
-- **Dark Mode** — Light, Dark, and System theme options
-- **Smooth Animations** — Scroll-linked parallax on decorative layers + scroll-triggered entrance animations via Motion (Framer Motion)
-- **PDF Export & Import** — Download your CV as PDF, or import a previously exported PDF to continue editing
-- **GDPR Consent Clause** — Optional GDPR/RODO consent text with or without a company name
-- **Drag & Drop Reordering** — Reorder experience, education, skills, languages, and interests sections
-- **Data Persistence** — Auto-save to localStorage with manual save and backup
-- **Single/Multi-Page Mode** — Preview CV in paginated or fit-to-one-page layout
-- **Accessible** — Animations respect `prefers-reduced-motion`, keyboard-navigable
-- **PWA Support** — Install as a native app, offline support, auto-updates
-- **SEO Optimized** — Open Graph, Twitter Cards, JSON-LD structured data, sitemap
-- **Real-time Validation** — Zod schema validation with i18n error messages
-- **No Sign-up Required** — Start building immediately, 100% free
+## Screenshots
 
-## Template Previews
+Captured on 2026-11-28 from a production build served by `vite preview`, with the sample resumes that ship with the templates. Desktop shots are 1440 px wide and phone shots 390 px.
 
-These sample resumes show the Default and Developer templates with fictional data. The builder also includes a Veterinary template.
+| Landing                                                                                                   | Template gallery                                                                                                  | Builder                                                                                                                             | Preview                                                                                                    |
+| --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| ![Landing page with the headline Build your perfect CV in minutes](docs/screenshots/desktop-landing.webp) | ![Template gallery with the three templates and a Continue editing banner](docs/screenshots/desktop-gallery.webp) | ![Builder with the Personal Information form and the live preview of the Developer template](docs/screenshots/desktop-builder.webp) | ![Preview page with the Developer resume and a Download PDF button](docs/screenshots/desktop-preview.webp) |
 
-| Default                                                                                                                     | Developer                                                                                                                       |
-| --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| ![Default resume template preview with sample experience, education, and skills](src/assets/templates/default-template.png) | ![Developer resume template preview with sample experience, education, and skills](src/assets/templates/developer-template.png) |
+| Builder on a phone, dark                                                           | Preview on a phone                                                                | Template page                                                                                                               | Builder in Polish                                                                                                       |
+| ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| ![Builder form on a phone in dark mode](docs/screenshots/mobile-builder-dark.webp) | ![Preview of the Default resume on a phone](docs/screenshots/mobile-preview.webp) | ![Veterinary template page with a Use Template button and the sample resume](docs/screenshots/desktop-template-detail.webp) | ![Builder in Polish with the Veterinary template and a two page live preview](docs/screenshots/desktop-builder-pl.webp) |
 
-## Built With
+## Development status
 
-### Core
+The original app (landing, gallery, builder, templates, PDF export and import, saving, EN/PL, theme, PWA and SEO) has been reworked feature by feature. Features 1 to 15 and 17 to 20 in the [scope](docs/scope/scope.md) have shipped: the stack review and upgrades, the folder structure, performance budgets, the design system, the builder split, the shared template model, the import parser, lazy loading and the UI refresh of every page. Feature 16, the accessibility and Lighthouse pass, is in progress. The decisions behind each one are in [docs/specs/](docs/specs/).
 
-- [React 19](https://react.dev/) — UI library
-- [TypeScript](https://www.typescriptlang.org/) (strict mode) — Type-safe JavaScript
-- [Vite](https://vite.dev/) — Build tool and dev server
-- [TanStack Router](https://tanstack.com/router) — Type-safe routing with View Transition API support
-- [TanStack Form](https://tanstack.com/form) — Form state management
-- [Zod](https://zod.dev/) — Schema validation
+## How it fits together
 
-### UI & Styling
+```mermaid
+flowchart LR
+  form["Builder form<br/>TanStack Form + Zod"]
+  storage["Browser storage<br/>safeStorage"]
+  model["Shared template model"]
+  worker["Preview worker<br/>@react-pdf/renderer"]
+  pdf["PDF file"]
+  parser["Import parser<br/>pdfjs-dist"]
 
-- [Tailwind CSS v4](https://tailwindcss.com/) — Utility-first CSS framework
-- [Radix UI](https://www.radix-ui.com/) — Accessible, unstyled UI primitives
-- [shadcn/ui](https://ui.shadcn.com/) — Pre-built UI components
-- [Lucide React](https://lucide.dev/) — Icon library
-- [dnd-kit](https://dndkit.com/) — Drag and drop toolkit
+  form <--> storage
+  form --> model
+  model --> worker
+  worker -- pages on screen --> form
+  worker -- download --> pdf
+  pdf -- import --> parser
+  parser --> form
+```
 
-### Dev Tools
+Everything runs in the browser. The form writes to local storage (falling back to memory when storage is blocked), each template renders from one shared model, and a web worker draws the PDF for both the live preview and the download. An exported PDF carries the resume data, so importing it restores the form. No request ever leaves the page with your data.
 
-- [Prettier](https://prettier.io/) — Code formatting with Tailwind CSS class sorting
-- [ESLint](https://eslint.org/) — Linting with TypeScript and React plugins
-- [Vitest](https://vitest.dev/) — Unit and component testing
-- [React Testing Library](https://testing-library.com/react) — Component testing utilities
-- [GitHub Actions](https://github.com/features/actions) — CI pipeline (format check, lint, test, build)
-- [Dependabot](https://docs.github.com/en/code-security/dependabot) — Automated dependency updates
+## Local setup
 
-### Additional Libraries
+You will want Node.js 24 (pinned in [.nvmrc](.nvmrc)) and the pnpm version pinned in the `packageManager` field of [package.json](package.json).
 
-- [react-i18next](https://react.i18next.com/) — Internationalization (PL + EN)
-- [pdfjs-dist](https://mozilla.github.io/pdf.js/) — PDF parsing for import
-- [@react-pdf/renderer](https://react-pdf.org/) — Text-based, ATS-readable PDF export with custom fonts
-- [Motion](https://motion.dev/) — Scroll-linked parallax and whileInView entrance animations
-- [DOMPurify](https://github.com/cure53/DOMPurify) — HTML sanitization
-- [vite-plugin-pwa](https://vite-pwa-org.netlify.app/) + [Workbox](https://developer.chrome.com/docs/workbox/) — Progressive Web App support
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 24+ (see `.nvmrc` for pinned version)
-- pnpm 12+ (pinned via `packageManager` in `package.json`)
-
-### Installation
-
-```bash
-git clone https://github.com/Kris1027/Charter.git
+```sh
+git clone https://github.com/kris1027/Charter.git
 cd Charter
-pnpm install
+pnpm install --frozen-lockfile
+cp .env.example .env
 pnpm dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+Open [localhost:5173](http://localhost:5173). `/` is the landing page, `/templates` the gallery, `/templates/developer` a template page, and `/builder` and `/preview` take `?templateId=developer`, `default` or `veterinary`.
 
-### Environment Variables
+`.env` holds one setting, `VITE_SITE_URL`, the base URL for canonical links, Open Graph tags and the sitemap. The app refuses to load without it, so keep `http://localhost:5173` for development.
 
-Copy `.env.example` to `.env` and configure:
+## Everyday commands
 
-| Variable        | Description                          | Default                 |
-| --------------- | ------------------------------------ | ----------------------- |
-| `VITE_SITE_URL` | Base site URL (used for SEO/OG tags) | `http://localhost:5173` |
+| Command                   | Purpose                                                                                           |
+| ------------------------- | ------------------------------------------------------------------------------------------------- |
+| `pnpm dev`                | Start the dev server on port 5173.                                                                |
+| `pnpm build`              | Type check (`tsc -b`, the only type check) and build for production into `dist/`.                 |
+| `pnpm preview`            | Serve the production build.                                                                       |
+| `pnpm test`               | Run the Vitest suite once; `pnpm test:watch` keeps it running.                                    |
+| `pnpm test:coverage`      | Run the tests with coverage, failing below 50%.                                                   |
+| `pnpm lint`               | Run ESLint, including the import boundaries and the React Compiler rules.                         |
+| `pnpm format`             | Format everything with Prettier; `pnpm format:check` only checks.                                 |
+| `pnpm templates:previews` | Regenerate the gallery images after a template change; `--check`, `--baseline`, `--diff`.         |
+| `pnpm brand:icons`        | Regenerate the logo files, favicons, PWA icons and OG image from `src/lib/brand.ts`.              |
+| `pnpm perf:size`          | Check each page's JavaScript against [perf/budgets.json](perf/budgets.json); needs a fresh build. |
+| `pnpm perf:lighthouse`    | Build, then run Lighthouse CI locally.                                                            |
+| `pnpm a11y`               | Build, then run axe on every page and overlay in both languages, both themes, phone and desktop.  |
+| `pnpm pre-commit`         | Format, previews check, lint, test, build and size check. Run it before you push.                 |
 
-### Available Scripts
+[CI](.github/workflows/ci.yml) runs on pull requests and pushes to `main`, in three jobs: formatting, the previews check, lint, tests, build and the size budgets; then Lighthouse and the axe scan on the built app.
 
-| Script               | Description                                          |
-| -------------------- | ---------------------------------------------------- |
-| `pnpm dev`           | Start development server                             |
-| `pnpm build`         | Build for production (TypeScript check + Vite build) |
-| `pnpm preview`       | Preview production build                             |
-| `pnpm lint`          | Run ESLint                                           |
-| `pnpm format`        | Format all files with Prettier                       |
-| `pnpm format:check`  | Check formatting (used in CI)                        |
-| `pnpm test`          | Run all tests once                                   |
-| `pnpm test:watch`    | Run tests in watch mode                              |
-| `pnpm test:coverage` | Run tests with coverage report                       |
+## Deployment
 
-## How It Works
+Charter is a static site built for [Vercel](https://vercel.com). [vercel.json](vercel.json) rewrites every path to `index.html` for client side routing and sets the Content Security Policy, which must stay in sync with the one in [vite.config.ts](vite.config.ts). The policy has no `'unsafe-eval'`. Set `VITE_SITE_URL` to the production URL in the project's environment variables. The deployment is disabled for now; see the note at the top.
 
-1. **Choose a Template** — Pick from Developer, Default, or Veterinary templates
-2. **Fill in Your Details** — Personal info, work experience, education, skills, languages, interests, and optional GDPR consent
-3. **Preview Your CV** — View in multi-page or single-page mode
-4. **Export as PDF** — Download with embedded metadata for future re-import
+## Repository map
 
-## Templates
+| Path                                               | Contents                                                                     |
+| -------------------------------------------------- | ---------------------------------------------------------------------------- |
+| [src/routes/](src/routes/)                         | TanStack Router file routes; `routeTree.gen.ts` beside them is generated.    |
+| [src/app/](src/app/)                               | App shell: root layout, privacy notice, PWA prompts, offline banner.         |
+| [src/features/landing/](src/features/landing/)     | Landing page.                                                                |
+| [src/features/gallery/](src/features/gallery/)     | Template gallery and template detail pages.                                  |
+| [src/features/builder/](src/features/builder/)     | Builder page, form sections and field components.                            |
+| [src/features/preview/](src/features/preview/)     | Preview page and the page strip.                                             |
+| [src/features/templates/](src/features/templates/) | Shared template model, the PDF templates and the generated gallery previews. |
+| [src/features/pdf/](src/features/pdf/)             | PDF export, the preview worker and the import parser.                        |
+| [src/features/resume/](src/features/resume/)       | Resume schema, form types, sample resumes and stored resume access.          |
+| [src/components/](src/components/)                 | Shared components, with the shadcn style primitives in `ui/`.                |
+| [src/lib/](src/lib/)                               | Storage, SEO, dates, template IDs and other helpers.                         |
+| [src/locales/](src/locales/)                       | English and Polish translations.                                             |
+| [scripts/](scripts/)                               | Preview image generation, size budgets, Lighthouse and the axe scan.         |
+| [perf/](perf/)                                     | JavaScript size budgets.                                                     |
+| [docs/](docs/)                                     | Scope, specs, agent notes and screenshots.                                   |
+| [.github/](.github/)                               | CI, issue forms and the pull request template.                               |
 
-| Template   | Font                | Color Scheme | Audience           |
-| ---------- | ------------------- | ------------ | ------------------ |
-| Developer  | Fira Code           | Purple/green | Tech professionals |
-| Default    | Montserrat          | Gray         | All industries     |
-| Veterinary | Lato + Merriweather | Emerald/teal | Animal healthcare  |
+Imports point one way: pages (`landing`, `gallery`, `builder`, `preview`), then `pdf`, `templates`, `resume`, then shared code. `pnpm lint` enforces it.
 
-## Project Structure
+## Working on Charter
 
-```
-src/
-├── app/                   # App shell: root layout, privacy notice, PWA prompts, offline banner
-├── features/
-│   ├── landing/           # Landing page
-│   ├── gallery/           # Template gallery, detail page and preview cards
-│   ├── builder/           # Builder page and form sections
-│   ├── preview/           # Preview page (one page fit)
-│   ├── templates/         # Resume templates: html/ (gallery cards) and pdf/ (preview, export)
-│   ├── pdf/               # PDF export and import
-│   └── resume/            # Resume schema, form types, sample data, stored resume, metadata
-├── components/            # Shared components (theme, language, decorative layers)
-│   └── ui/                # Reusable UI components (shadcn/ui)
-├── hooks/                 # Shared hooks (use-theme, use-parallax)
-├── lib/                   # Shared utilities (storage, seo, dates, template ids, helpers)
-├── i18n/                  # i18n configuration
-├── locales/               # Translation files (en/, pl/)
-├── routes/                # TanStack Router route definitions
-├── test/                  # Test setup and utilities
-└── assets/                # Images
-```
+This is a solo project built with the help of AI agents. Before you change anything, read [AGENTS.md](AGENTS.md) and the `AGENTS.md` in the folder you are touching; [CONTRIBUTING.md](CONTRIBUTING.md) covers code style and the pull request checklist, and [DESIGN.md](DESIGN.md) the design system. Larger changes start as a spec in [docs/specs/](docs/specs/).
 
-Imports point one way: pages (`landing`, `gallery`, `builder`, `preview`), then `pdf`, `templates`, `resume`, then shared code. `pnpm lint` enforces it (spec 0002).
+Branch from `main` with a `feat/`, `fix/`, `chore/` or `docs/` prefix, write Conventional Commits, and merge through a pull request once CI passes. [Issue forms](https://github.com/kris1027/Charter/issues/new/choose) cover bugs and feature requests.
 
 ## License
 
-Copyright (c) 2026 Kris1027. All rights reserved.
-
-This project is provided for viewing and reference purposes only. No permission is granted to copy, modify, distribute, or use this software for any purpose without explicit written consent from the author.
-
-## Support
-
-For issues, questions, or suggestions, please [open an issue on GitHub](https://github.com/Kris1027/Charter/issues).
-
-<!-- Tech Badges -->
-
-[React-badge]: https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB
-[React-url]: https://react.dev/
-[TypeScript-badge]: https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white
-[TypeScript-url]: https://www.typescriptlang.org/
-[Vite-badge]: https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white
-[Vite-url]: https://vite.dev/
-[Tailwind-badge]: https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white
-[Tailwind-url]: https://tailwindcss.com/
+Copyright (c) 2026 Kris1027. All rights reserved. The source is public so you can read it, but no license is granted to use, copy, modify or distribute it without written permission. See [LICENSE](LICENSE).
